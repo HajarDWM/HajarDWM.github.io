@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hajar Lemsayeh — Développeuse Full-Stack Java / Spring Boot & Angular basée à Casablanca, Maroc." />
+  <title>Hajar Lemsayeh | Développeuse Full-Stack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Header minimal -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#accueil" class="logo">
+        <span class="logo-mark">HL</span>
+        <span>Hajar Lemsayeh</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navigation">
+        <a href="#projets">Projets</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#competences">Compétences</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Basculer entre le mode clair et le mode sombre"
+          title="Mode clair / sombre"
+        >
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path><path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path><path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section id="accueil" class="hero">
+      <p class="availability">
+        <span class="status-dot"></span>
+        Disponible · Casablanca, Maroc (Hybride / Remote)
+      </p>
+      <h1 class="hero-title">Hajar Lemsayeh</h1>
+      <p class="hero-subtitle">Développeuse Full-Stack Java / Spring Boot &amp; Angular</p>
+      <p class="hero-description">
+        Je conçois et déploie des applications métier SaaS, de la base de données MySQL jusqu'à la
+        mise en production. Rigueur scientifique, APIs REST sécurisées et interfaces modernes.
+      </p>
+
+      <div class="hero-actions">
+        <a href="assets/CV_Hajar_Lemsayeh.pdf" download class="btn btn-primary">
+          Télécharger mon CV (PDF)
+        </a>
+        <a href="#contact" class="btn btn-secondary">Me contacter</a>
+        <a href="https://github.com/HajarDWM" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub</a>
+        <a href="https://www.linkedin.com/in/hajar-lemsayeh-3b7187292" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn</a>
+      </div>
+    </section>
+
+    <!-- Projets -->
+    <section id="projets" class="section">
+      <h2 class="section-title">Projets Clés</h2>
+      <div class="projects-grid">
+        <article class="card">
+          <div class="card-top">
+            <span class="badge">SaaS · 2026</span>
+          </div>
+          <h3>EventManager</h3>
+          <p>
+            Plateforme SaaS d'événements et d'invitations digitales : envoi automatisé (WhatsApp / SMS / e-mail),
+            suivi RSVP en temps réel, gestion des menus et paiement en ligne.
+          </p>
+          <div class="tags">
+            <span>Java</span><span>Spring Boot</span><span>Angular</span><span>MySQL</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="badge">Production · Top Chef</span>
+          </div>
+          <h3>FlowOps</h3>
+          <p>
+            SaaS de gestion d'interventions opérationnelles livré en production chez Top Chef.
+            Workflow de validation multiniveau, APIs REST sécurisées et suivi métier.
+          </p>
+          <div class="tags">
+            <span>Spring Boot</span><span>Angular</span><span>TypeScript</span><span>MySQL</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="badge">Stage PFE · ENSET</span>
+          </div>
+          <h3>AutoRent</h3>
+          <p>
+            Application web de gestion de location de véhicules : parc automobile, clients, contrats,
+            facturation, authentification JWT, documentation Swagger et tableaux de bord.
+          </p>
+          <div class="tags">
+            <span>Spring Boot</span><span>JWT</span><span>Swagger</span><span>Angular</span><span>MySQL</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Parcours (Expériences + Formation en 2 colonnes) -->
+    <section id="parcours" class="section">
+      <h2 class="section-title">Parcours</h2>
+      <div class="two-col">
+        <div class="card">
+          <h3 class="block-title">Expériences</h3>
+          <ul class="simple-list">
+            <li>
+              <strong>Fondatrice &amp; Développeuse Full-Stack — EventManager</strong>
+              <span>07/2026 – Aujourd'hui · Plateforme SaaS Java / Angular</span>
+            </li>
+            <li>
+              <strong>Développeuse Full-Stack (Freelance) — Top Chef</strong>
+              <span>11/2025 – 02/2026 · Livraison du SaaS FlowOps en production</span>
+            </li>
+            <li>
+              <strong>Stagiaire Full-Stack (PFE) — ENSET Mohammedia</strong>
+              <span>04/2025 – 06/2025 · Application AutoRent</span>
+            </li>
+            <li>
+              <strong>Responsable E-Commerce &amp; SEO — BrainToys.ma</strong>
+              <span>02/2022 – 2024 · WordPress, WooCommerce &amp; Marketing Digital</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="block-title">Formation &amp; Langues</h3>
+          <ul class="simple-list">
+            <li>
+              <strong>Licence Pro Développement Web &amp; Mobile (Mention Bien)</strong>
+              <span>ENSET Mohammedia · 2024 – 2025</span>
+            </li>
+            <li>
+              <strong>Technicien Spécialisé en Développement Informatique</strong>
+              <span>ETEC Fès · 2019 – 2020</span>
+            </li>
+            <li>
+              <strong>Licence Fondamentale en Sciences de la Matière Physique</strong>
+              <span>FSDM, Université Sidi Mohamed Ben Abdellah · 2015 – 2018</span>
+            </li>
+            <li>
+              <strong>Langues</strong>
+              <span>Arabe (maternel) · Français (professionnel) · Anglais (intermédiaire)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compétences -->
+    <section id="competences" class="section">
+      <h2 class="section-title">Compétences Techniques</h2>
+      <div class="skills-wrap card">
+        <div class="tags">
+          <span>Java</span>
+          <span>Spring Boot</span>
+          <span>Spring Security</span>
+          <span>Spring Data JPA</span>
+          <span>APIs REST</span>
+          <span>JWT</span>
+          <span>Swagger</span>
+          <span>Angular</span>
+          <span>TypeScript</span>
+          <span>HTML5 / CSS3</span>
+          <span>Bootstrap</span>
+          <span>MySQL</span>
+          <span>Flutter / Dart</span>
+          <span>Git / GitHub</span>
+          <span>Agile / Scrum</span>
+          <span>WordPress / SEO</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="card contact-card">
+        <div>
+          <h2 class="section-title" style="margin-bottom: 0.35rem;">Contact</h2>
+          <p class="contact-sub">
+            hajar.dwm@gmail.com · +212 6 57 77 34 82 · Casablanca, Maroc
+          </p>
+        </div>
+        <div class="contact-actions">
+          <a href="mailto:hajar.dwm@gmail.com" class="btn btn-primary">Envoyer un e-mail</a>
+          <button id="copy-email-btn" type="button" class="btn btn-secondary" data-email="hajar.dwm@gmail.com">
+            Copier l'e-mail
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <span>&copy; <span id="current-year"></span> Hajar Lemsayeh</span>
+      <div class="footer-links">
+        <a href="https://github.com/HajarDWM" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/hajar-lemsayeh-3b7187292" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#accueil">Haut ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
