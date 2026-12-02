@@ -439,6 +439,7 @@ a {
 .contact-email-group {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.45rem;
 }
 
@@ -459,31 +460,62 @@ a {
 .contact-socials {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
 }
 
-.icon-btn {
+.mini-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+  padding: 0.28rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 6px;
   border: 1px solid var(--border);
   background-color: var(--bg);
   color: var(--text-muted);
   cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 
-.icon-btn:hover {
+.mini-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
 }
 
-.icon-btn.copied {
+.mini-btn-primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.mini-btn-primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #ffffff;
+}
+
+.mini-btn.copied {
   border-color: #10b981;
   color: #10b981;
+}
+
+.contact-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.32rem 0.75rem;
+  border-radius: 8px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.contact-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* Footer */
