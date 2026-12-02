@@ -331,18 +331,27 @@ a {
 }
 
 .project-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
 
-.project-illus {
-  margin-block-end: 0.9rem;
+.project-card > *:not(.project-bg) {
+  position: relative;
+  z-index: 1;
 }
 
-.project-illus svg {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
+.project-bg {
+  position: absolute;
+  inset-block-start: -10px;
+  inset-inline-end: -14px;
+  inline-size: 140px;
+  block-size: 140px;
+  color: var(--accent);
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .project-footer {
