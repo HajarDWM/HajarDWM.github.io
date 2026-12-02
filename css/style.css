@@ -335,6 +335,16 @@ a {
   flex-direction: column;
 }
 
+.project-illus {
+  margin-block-end: 0.9rem;
+}
+
+.project-illus svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
 .project-footer {
   margin-top: 1rem;
   padding-top: 0.75rem;
