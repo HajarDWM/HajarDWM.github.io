@@ -409,6 +409,12 @@ a {
 /* Contact */
 .contact-card {
   display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.contact-top {
+  display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -424,6 +430,38 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
+}
+
+.contact-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.contact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.contact-chip span {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.contact-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* Footer */
