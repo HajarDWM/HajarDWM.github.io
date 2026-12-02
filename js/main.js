@@ -119,3 +119,121 @@ const yearSpan = document.getElementById("current-year");
 if (yearSpan) {
   yearSpan.textContent = new Date().getFullYear();
 }
+
+// ==========================================================================
+// Modal Contact Universel (Web3Forms)
+// ==========================================================================
+const contactModal = document.getElementById("contact-modal");
+const openContactBtn = document.getElementById("open-contact-modal");
+const closeContactBtn = document.getElementById("close-contact-modal");
+const cancelContactBtn = document.getElementById("cancel-contact-modal");
+const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("form-status");
+const submitContactBtn = document.getElementById("submit-contact-btn");
+
+const modalDialog = contactModal?.querySelector(".modal");
+let lastFocusedElement = null;
+
+function getFocusableElements() {
+  if (!modalDialog) return [];
+  return Array.from(
+    modalDialog.querySelectorAll(
+      'button:not([disabled]), [href], input:not([type="hidden"]):not([tabindex="-1"]), select, textarea, [tabindex]:not([tabindex="-1"])'
+    )
+  ).filter((el) => el.offsetParent !== null);
+}
+
+function setModalOpen(isOpen) {
+  if (!contactModal) return;
+  if (isOpen) {
+    lastFocusedElement = document.activeElement;
+    contactModal.classList.add("open");
+    contactModal.setAttribute("aria-hidden", "false");
+    document.getElementById("sender-name")?.focus();
+  } else {
+    contactModal.classList.remove("open");
+    contactModal.setAttribute("aria-hidden", "true");
+    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+      lastFocusedElement.focus();
+    }
+    lastFocusedElement = null;
+  }
+}
+
+openContactBtn?.addEventListener("click", () => setModalOpen(true));
+closeContactBtn?.addEventListener("click", () => setModalOpen(false));
+cancelContactBtn?.addEventListener("click", () => setModalOpen(false));
+
+contactModal?.addEventListener("click", (e) => {
+  if (e.target === contactModal) setModalOpen(false);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (!contactModal?.classList.contains("open")) return;
+
+  if (e.key === "Escape") {
+    setModalOpen(false);
+    return;
+  }
+
+  if (e.key === "Tab") {
+    const focusable = getFocusableElements();
+    if (focusable.length === 0) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (e.shiftKey) {
+      if (document.activeElement === first || !modalDialog?.contains(document.activeElement)) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else {
+      if (document.activeElement === last || !modalDialog?.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  }
+});
+
+if (contactForm) {
+  contactForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!submitContactBtn || !formStatus) return;
+
+    submitContactBtn.disabled = true;
+    submitContactBtn.textContent = "Envoi en cours...";
+    formStatus.textContent = "";
+    formStatus.className = "form-status";
+
+    const formData = new FormData(contactForm);
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data || !data.success) {
+        throw new Error("Erreur serveur");
+      }
+
+      formStatus.textContent = "Message envoyé avec succès !";
+      formStatus.classList.add("success");
+      contactForm.reset();
+      setTimeout(() => {
+        setModalOpen(false);
+        formStatus.textContent = "";
+      }, 1800);
+    } catch {
+      formStatus.textContent =
+        "Impossible d'envoyer pour le moment. Utilisez hajar.dwm@gmail.com.";
+      formStatus.classList.add("error");
+    } finally {
+      submitContactBtn.disabled = false;
+      submitContactBtn.textContent = "Envoyer le message";
+    }
+  });
+}
