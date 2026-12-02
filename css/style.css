@@ -344,14 +344,20 @@ a {
 
 .project-bg {
   position: absolute;
-  inset-block-start: -10px;
-  inset-inline-end: -14px;
-  inline-size: 140px;
-  block-size: 140px;
+  inset-block-start: -8px;
+  inset-inline-end: -10px;
+  inline-size: 168px;
+  block-size: 168px;
   color: var(--accent);
-  opacity: 0.08;
+  opacity: 0.16;
   pointer-events: none;
   z-index: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.project-card:hover .project-bg {
+  opacity: 0.26;
+  transform: scale(1.04);
 }
 
 .project-footer {
