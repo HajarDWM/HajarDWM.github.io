@@ -235,7 +235,29 @@ a {
    Hero
    ========================================================================== */
 .hero {
-  padding: 3.5rem 0 2.5rem;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  padding-block: 3.5rem 2.5rem;
+}
+
+.hero-visual svg {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 360px;
+  block-size: auto;
+  margin-inline: auto;
+}
+
+.wave-divider {
+  margin-block: 0.5rem 1rem;
+}
+
+.wave-divider svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 48px;
 }
 
 .hero-title {
@@ -626,6 +648,20 @@ a {
 /* ==========================================================================
    Responsive & Accessibilité
    ========================================================================== */
+@media (max-width: 820px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual {
+    order: -1;
+  }
+
+  .hero-visual svg {
+    max-inline-size: 220px;
+  }
+}
+
 @media (max-width: 640px) {
   .menu-toggle {
     display: flex;
@@ -648,7 +684,7 @@ a {
   }
 
   .hero {
-    padding: 2.5rem 0 1.75rem;
+    padding-block: 2.5rem 1.75rem;
   }
 }
 
