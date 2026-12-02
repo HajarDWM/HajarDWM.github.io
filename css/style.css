@@ -395,6 +395,15 @@ a {
   color: var(--text-muted);
 }
 
+.project-hint {
+  flex-basis: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
 .tags {
   display: flex;
   flex-wrap: wrap;
