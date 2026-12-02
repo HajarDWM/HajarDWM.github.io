@@ -147,9 +147,9 @@
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
               <span>hajar.dwm@gmail.com</span>
             </a>
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hajar.dwm@gmail.com" target="_blank" rel="noopener noreferrer" class="mini-btn mini-btn-primary" title="Envoyer via Gmail">
+            <button id="open-contact-modal" type="button" class="mini-btn mini-btn-primary" title="Envoyer un message">
               Envoyer
-            </a>
+            </button>
             <button id="copy-email-btn" type="button" class="mini-btn" data-email="hajar.dwm@gmail.com" title="Copier l'e-mail">
               Copier
             </button>
@@ -181,6 +181,37 @@
       </div>
     </div>
   </footer>
+
+  <!-- Modal Contact Universel -->
+  <div id="contact-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">Envoyer un message</h3>
+        <button id="close-contact-modal" type="button" class="modal-close" aria-label="Fermer">&times;</button>
+      </div>
+      <form id="contact-form" class="modal-form">
+        <input type="hidden" name="_subject" value="Nouveau message depuis votre Portfolio" />
+        <input type="hidden" name="_captcha" value="false" />
+        <div class="form-group">
+          <label for="sender-name">Nom / Entreprise</label>
+          <input id="sender-name" name="name" type="text" required placeholder="Ex: Marie Dupont — TechCorp" />
+        </div>
+        <div class="form-group">
+          <label for="sender-email">Votre e-mail</label>
+          <input id="sender-email" name="email" type="email" required placeholder="nom@entreprise.com" />
+        </div>
+        <div class="form-group">
+          <label for="sender-message">Message</label>
+          <textarea id="sender-message" name="message" rows="4" required placeholder="Bonjour Hajar, nous souhaitons vous contacter au sujet de..."></textarea>
+        </div>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        <div class="modal-actions">
+          <button type="button" id="cancel-contact-modal" class="btn btn-secondary">Annuler</button>
+          <button type="submit" id="submit-contact-btn" class="btn btn-primary">Envoyer le message</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <script src="js/main.js"></script>
 </body>

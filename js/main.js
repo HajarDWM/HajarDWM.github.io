@@ -104,3 +104,78 @@ const yearSpan = document.getElementById("current-year");
 if (yearSpan) {
   yearSpan.textContent = new Date().getFullYear();
 }
+
+// ==========================================================================
+// Modal Contact Universel (FormSubmit)
+// ==========================================================================
+const contactModal = document.getElementById("contact-modal");
+const openContactBtn = document.getElementById("open-contact-modal");
+const closeContactBtn = document.getElementById("close-contact-modal");
+const cancelContactBtn = document.getElementById("cancel-contact-modal");
+const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("form-status");
+const submitContactBtn = document.getElementById("submit-contact-btn");
+
+function setModalOpen(isOpen) {
+  if (!contactModal) return;
+  contactModal.classList.toggle("open", isOpen);
+  contactModal.setAttribute("aria-hidden", String(!isOpen));
+  if (isOpen) {
+    document.getElementById("sender-name")?.focus();
+  }
+}
+
+openContactBtn?.addEventListener("click", () => setModalOpen(true));
+closeContactBtn?.addEventListener("click", () => setModalOpen(false));
+cancelContactBtn?.addEventListener("click", () => setModalOpen(false));
+
+contactModal?.addEventListener("click", (e) => {
+  if (e.target === contactModal) setModalOpen(false);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && contactModal?.classList.contains("open")) {
+    setModalOpen(false);
+  }
+});
+
+if (contactForm) {
+  contactForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!submitContactBtn || !formStatus) return;
+
+    submitContactBtn.disabled = true;
+    submitContactBtn.textContent = "Envoi en cours...";
+    formStatus.textContent = "";
+    formStatus.className = "form-status";
+
+    const formData = new FormData(contactForm);
+
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/hajar.dwm@gmail.com", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: formData,
+      });
+
+      if (res.ok) {
+        formStatus.textContent = "Message envoyé avec succès !";
+        formStatus.classList.add("success");
+        contactForm.reset();
+        setTimeout(() => {
+          setModalOpen(false);
+          formStatus.textContent = "";
+        }, 1800);
+      } else {
+        throw new Error("Erreur serveur");
+      }
+    } catch {
+      formStatus.textContent =
+        "Impossible d'envoyer pour le moment. Utilisez hajar.dwm@gmail.com.";
+      formStatus.classList.add("error");
+    } finally {
+      submitContactBtn.disabled = false;
+      submitContactBtn.textContent = "Envoyer le message";
+    }
+  });
+}
