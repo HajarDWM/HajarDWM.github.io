@@ -58,12 +58,15 @@ if (copyEmailBtn) {
     const email = copyEmailBtn.getAttribute("data-email");
     if (!email) return;
 
-    const originalText = copyEmailBtn.textContent;
+    const originalHTML = copyEmailBtn.innerHTML;
     try {
       await navigator.clipboard.writeText(email);
-      copyEmailBtn.textContent = "E-mail copié ✓";
+      copyEmailBtn.classList.add("copied");
+      copyEmailBtn.innerHTML =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
       setTimeout(() => {
-        copyEmailBtn.textContent = originalText;
+        copyEmailBtn.classList.remove("copied");
+        copyEmailBtn.innerHTML = originalHTML;
       }, 2000);
     } catch {
       window.location.href = `mailto:${email}`;
