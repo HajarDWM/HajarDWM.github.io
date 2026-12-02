@@ -131,12 +131,32 @@ const contactForm = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
 const submitContactBtn = document.getElementById("submit-contact-btn");
 
+const modalDialog = contactModal?.querySelector(".modal");
+let lastFocusedElement = null;
+
+function getFocusableElements() {
+  if (!modalDialog) return [];
+  return Array.from(
+    modalDialog.querySelectorAll(
+      'button:not([disabled]), [href], input:not([type="hidden"]):not([tabindex="-1"]), select, textarea, [tabindex]:not([tabindex="-1"])'
+    )
+  ).filter((el) => el.offsetParent !== null);
+}
+
 function setModalOpen(isOpen) {
   if (!contactModal) return;
-  contactModal.classList.toggle("open", isOpen);
-  contactModal.setAttribute("aria-hidden", String(!isOpen));
   if (isOpen) {
+    lastFocusedElement = document.activeElement;
+    contactModal.classList.add("open");
+    contactModal.setAttribute("aria-hidden", "false");
     document.getElementById("sender-name")?.focus();
+  } else {
+    contactModal.classList.remove("open");
+    contactModal.setAttribute("aria-hidden", "true");
+    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+      lastFocusedElement.focus();
+    }
+    lastFocusedElement = null;
   }
 }
 
@@ -149,8 +169,31 @@ contactModal?.addEventListener("click", (e) => {
 });
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && contactModal?.classList.contains("open")) {
+  if (!contactModal?.classList.contains("open")) return;
+
+  if (e.key === "Escape") {
     setModalOpen(false);
+    return;
+  }
+
+  if (e.key === "Tab") {
+    const focusable = getFocusableElements();
+    if (focusable.length === 0) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (e.shiftKey) {
+      if (document.activeElement === first || !modalDialog?.contains(document.activeElement)) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else {
+      if (document.activeElement === last || !modalDialog?.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
   }
 });
 
@@ -173,17 +216,22 @@ if (contactForm) {
         body: formData,
       });
 
-      if (res.ok) {
-        formStatus.textContent = "Message envoyé avec succès !";
-        formStatus.classList.add("success");
-        contactForm.reset();
-        setTimeout(() => {
-          setModalOpen(false);
-          formStatus.textContent = "";
-        }, 1800);
-      } else {
+      if (!res.ok) {
         throw new Error("Erreur serveur");
       }
+
+      const data = await res.json();
+      if (!data || !data.success || data.success === "false") {
+        throw new Error("Erreur serveur");
+      }
+
+      formStatus.textContent = "Message envoyé avec succès !";
+      formStatus.classList.add("success");
+      contactForm.reset();
+      setTimeout(() => {
+        setModalOpen(false);
+        formStatus.textContent = "";
+      }, 1800);
     } catch {
       formStatus.textContent =
         "Impossible d'envoyer pour le moment. Utilisez hajar.dwm@gmail.com.";
