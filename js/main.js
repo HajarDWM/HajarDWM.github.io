@@ -52,20 +52,35 @@ if (menuToggleBtn && navLinks) {
 // Copier l'e-mail
 // ==========================================================================
 const copyEmailBtn = document.getElementById("copy-email-btn");
+const copyStatus = document.getElementById("copy-status");
 
 if (copyEmailBtn) {
+  const copyLabel = copyEmailBtn.querySelector(".btn-label");
+  const iconCopy = copyEmailBtn.querySelector(".icon-copy");
+  const iconCheck = copyEmailBtn.querySelector(".icon-check");
+  const originalLabel = copyLabel ? copyLabel.textContent : "";
+  let copyResetTimer;
+
   copyEmailBtn.addEventListener("click", async () => {
     const email = copyEmailBtn.getAttribute("data-email");
     if (!email) return;
 
-    const originalText = copyEmailBtn.textContent;
     try {
       await navigator.clipboard.writeText(email);
+      clearTimeout(copyResetTimer);
       copyEmailBtn.classList.add("copied");
-      copyEmailBtn.textContent = "Copié ✓";
-      setTimeout(() => {
+      if (copyLabel) copyLabel.textContent = "Copié";
+      if (iconCopy) iconCopy.hidden = true;
+      if (iconCheck) iconCheck.hidden = false;
+      if (copyStatus) {
+        copyStatus.textContent = "Adresse e-mail copiée dans le presse-papiers";
+      }
+      copyResetTimer = setTimeout(() => {
         copyEmailBtn.classList.remove("copied");
-        copyEmailBtn.textContent = originalText;
+        if (copyLabel) copyLabel.textContent = originalLabel;
+        if (iconCopy) iconCopy.hidden = false;
+        if (iconCheck) iconCheck.hidden = true;
+        if (copyStatus) copyStatus.textContent = "";
       }, 2000);
     } catch {
       window.location.href = `mailto:${email}`;
