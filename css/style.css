@@ -1,31 +1,33 @@
 /* ==========================================================================
-   Thèmes (Clair / Sombre)
+   Thèmes (Clair / Sombre) — Palette Aqua Splash (PANTONE 14-4812 TCX)
    ========================================================================== */
 :root,
 [data-theme="light"] {
-  --bg: #ffffff;
-  --surface: #f8fafc;
-  --surface-hover: #f1f5f9;
-  --text: #0f172a;
-  --text-muted: #475569;
-  --border: #e2e8f0;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-soft: rgba(37, 99, 235, 0.1);
-  --nav-bg: rgba(255, 255, 255, 0.88);
+  --bg: #f4fbfb;
+  --surface: #ffffff;
+  --surface-hover: #e8f6f7;
+  --text: #0d2226;
+  --text-muted: #3d5a60;
+  --border: #cde6e8;
+  --accent: #0e747a;
+  --accent-hover: #0a5a5f;
+  --accent-soft: rgba(135, 203, 210, 0.25);
+  --btn-text: #ffffff;
+  --nav-bg: rgba(244, 251, 251, 0.88);
 }
 
 [data-theme="dark"] {
-  --bg: #0b1120;
-  --surface: #131c31;
-  --surface-hover: #1e293b;
-  --text: #f8fafc;
-  --text-muted: #94a3b8;
-  --border: #1e293b;
-  --accent: #3b82f6;
-  --accent-hover: #60a5fa;
-  --accent-soft: rgba(59, 130, 246, 0.15);
-  --nav-bg: rgba(11, 17, 32, 0.88);
+  --bg: #071619;
+  --surface: #0d2226;
+  --surface-hover: #143238;
+  --text: #edfafa;
+  --text-muted: #8ec5ca;
+  --border: #1a3d44;
+  --accent: #4ec5cc;
+  --accent-hover: #7ad8de;
+  --accent-soft: rgba(135, 203, 210, 0.16);
+  --btn-text: #062124;
+  --nav-bg: rgba(7, 22, 25, 0.88);
 }
 
 /* ==========================================================================
@@ -111,7 +113,7 @@ a {
   height: 30px;
   border-radius: 8px;
   background-color: var(--accent);
-  color: #ffffff;
+  color: var(--btn-text);
   font-family: "JetBrains Mono", monospace;
   font-size: 0.82rem;
 }
@@ -199,7 +201,7 @@ a {
 
 .btn-primary {
   background-color: var(--accent);
-  color: #ffffff;
+  color: var(--btn-text);
 }
 
 .btn-primary:hover {
@@ -334,6 +336,12 @@ a {
   margin-top: 1rem;
   padding-top: 0.75rem;
   border-top: 1px solid var(--border);
+}
+
+.project-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
 }
 
 .project-link {
@@ -486,13 +494,13 @@ a {
 .mini-btn-primary {
   background-color: var(--accent);
   border-color: var(--accent);
-  color: #ffffff;
+  color: var(--btn-text);
 }
 
 .mini-btn-primary:hover {
   background-color: var(--accent-hover);
   border-color: var(--accent-hover);
-  color: #ffffff;
+  color: var(--btn-text);
 }
 
 .mini-btn.copied {
